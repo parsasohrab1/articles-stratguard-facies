@@ -40,7 +40,8 @@ def well_report(sg: StratGuard, test: pd.DataFrame) -> Dict:
 
 
 def leave_one_well_out(df: pd.DataFrame, class_names: Sequence[str], seeds=(0, 1, 2), alpha: float = 0.1, reservoir=(0, 1), boundary_cost: float = 3.0,
-                       exclude_from_test=("Recruit F9",), n_trees: int = 150) -> Dict:
+                       exclude_from_test=("Recruit F9",), n_trees: int = 150, features: Sequence[str] = None) -> Dict:
+    features = list(features) if features is not None else ["GR", "ILD_log10", "DeltaPHI", "PHIND", "PE", "NM_M", "RELPOS"]
     rows = []
     wells = sorted(df["well"].unique())
     for seed in seeds:
@@ -49,7 +50,7 @@ def leave_one_well_out(df: pd.DataFrame, class_names: Sequence[str], seeds=(0, 1
             others = [w for w in wells if w != tw]
             pool = [w for w in others if w not in exclude_from_test]
             cal = list(rng.choice(pool, size=2, replace=False))
-            sg = StratGuard(["GR", "ILD_log10", "DeltaPHI", "PHIND", "PE", "NM_M", "RELPOS"], class_names, alpha=alpha, reservoir=reservoir, boundary_cost=boundary_cost, n_trees=n_trees, seed=seed)
+            sg = StratGuard(features, class_names, alpha=alpha, reservoir=reservoir, boundary_cost=boundary_cost, n_trees=n_trees, seed=seed)
             sg.fit(df[df["well"].isin([w for w in others if w not in cal])], df[df["well"].isin(cal)])
             rows.append({"well": tw, "seed": seed, **well_report(sg, df[df["well"] == tw])})
     r = pd.DataFrame(rows)

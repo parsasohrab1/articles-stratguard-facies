@@ -1,0 +1,32 @@
+{
+ "baseline_features": 7,
+ "context_features": 42,
+ "baseline": {
+  "coverage": 0.8965356797025783,
+  "mean_set_size": 2.7815595885001163,
+  "acc_argmax": 0.5237671725321967,
+  "acc_decoded": 0.517479425181161,
+  "adjacent_acc_decoded": 0.9089023083577787,
+  "referral_rate_size": 0.5045578616034162,
+  "acc_kept_size_policy": 0.5892656295523026,
+  "acc_kept_cost_policy": 0.5492746448719749,
+  "mean_cost_all": 0.7622922188210817,
+  "mean_cost_kept_size_policy": 0.8483466027154689,
+  "mean_cost_kept_cost_policy": 0.5808439274086575,
+  "worst_well_coverage": 0.7465069860279442
+ },
+ "context": {
+  "coverage": 0.9026285326850271,
+  "mean_set_size": 2.710301005400936,
+  "acc_argmax": 0.5558556274469516,
+  "acc_decoded": 0.5302448917764231,
+  "adjacent_acc_decoded": 0.9106052883905221,
+  "referral_rate_size": 0.4382542387366979,
+  "acc_kept_size_policy": 0.6007288864614866,
+  "acc_kept_cost_policy": 0.5541016717606573,
+  "mean_cost_all": 0.7652075546978189,
+  "mean_cost_kept_size_policy": 0.8166962197536618,
+  "mean_cost_kept_cost_policy": 0.5568879800059027,
+  "worst_well_coverage": 0.8200803212851406
+ }
+}
