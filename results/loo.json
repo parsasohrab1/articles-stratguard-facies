@@ -1,0 +1,146 @@
+{
+ "alpha": 0.1,
+ "reservoir_classes": [
+  0,
+  1
+ ],
+ "boundary_cost": 3.0,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "summary": {
+  "coverage": 0.8965356797025783,
+  "mean_set_size": 2.7815595885001163,
+  "acc_argmax": 0.5237671725321967,
+  "acc_decoded": 0.517479425181161,
+  "adjacent_acc_decoded": 0.9089023083577787,
+  "referral_rate_size": 0.5045578616034162,
+  "acc_kept_size_policy": 0.5892656295523026,
+  "acc_kept_cost_policy": 0.5492746448719749,
+  "mean_cost_all": 0.7622922188210817,
+  "mean_cost_kept_size_policy": 0.8483466027154689,
+  "mean_cost_kept_cost_policy": 0.5808439274086575,
+  "worst_well_coverage": 0.7465069860279442
+ },
+ "per_well": {
+  "ALEXANDER D": {
+   "coverage": 0.943,
+   "mean_set_size": 2.659,
+   "acc_argmax": 0.583,
+   "acc_decoded": 0.592,
+   "adjacent_acc_decoded": 0.923,
+   "referral_rate_size": 0.484,
+   "acc_kept_size_policy": 0.659,
+   "acc_kept_cost_policy": 0.592,
+   "mean_cost_all": 0.649,
+   "mean_cost_kept_size_policy": 0.78,
+   "mean_cost_kept_cost_policy": 0.439
+  },
+  "CHURCHMAN BIBLE": {
+   "coverage": 0.871,
+   "mean_set_size": 2.737,
+   "acc_argmax": 0.564,
+   "acc_decoded": 0.573,
+   "adjacent_acc_decoded": 0.904,
+   "referral_rate_size": 0.535,
+   "acc_kept_size_policy": 0.658,
+   "acc_kept_cost_policy": 0.694,
+   "mean_cost_all": 0.606,
+   "mean_cost_kept_size_policy": 0.652,
+   "mean_cost_kept_cost_policy": 0.396
+  },
+  "CROSS H CATTLE": {
+   "coverage": 0.747,
+   "mean_set_size": 2.16,
+   "acc_argmax": 0.393,
+   "acc_decoded": 0.396,
+   "adjacent_acc_decoded": 0.91,
+   "referral_rate_size": 0.275,
+   "acc_kept_size_policy": 0.406,
+   "acc_kept_cost_policy": 0.377,
+   "mean_cost_all": 0.967,
+   "mean_cost_kept_size_policy": 1.038,
+   "mean_cost_kept_cost_policy": 0.895
+  },
+  "KIMZEY A": {
+   "coverage": 0.937,
+   "mean_set_size": 3.733,
+   "acc_argmax": 0.532,
+   "acc_decoded": 0.479,
+   "adjacent_acc_decoded": 0.882,
+   "referral_rate_size": 0.733,
+   "acc_kept_size_policy": 0.664,
+   "acc_kept_cost_policy": 0.545,
+   "mean_cost_all": 0.782,
+   "mean_cost_kept_size_policy": 0.811,
+   "mean_cost_kept_cost_policy": 0.608
+  },
+  "LUKE G U": {
+   "coverage": 0.939,
+   "mean_set_size": 2.414,
+   "acc_argmax": 0.609,
+   "acc_decoded": 0.596,
+   "adjacent_acc_decoded": 0.946,
+   "referral_rate_size": 0.39,
+   "acc_kept_size_policy": 0.616,
+   "acc_kept_cost_policy": 0.608,
+   "mean_cost_all": 0.745,
+   "mean_cost_kept_size_policy": 0.838,
+   "mean_cost_kept_cost_policy": 0.563
+  },
+  "NEWBY": {
+   "coverage": 0.862,
+   "mean_set_size": 2.629,
+   "acc_argmax": 0.47,
+   "acc_decoded": 0.46,
+   "adjacent_acc_decoded": 0.874,
+   "referral_rate_size": 0.482,
+   "acc_kept_size_policy": 0.528,
+   "acc_kept_cost_policy": 0.504,
+   "mean_cost_all": 0.806,
+   "mean_cost_kept_size_policy": 0.894,
+   "mean_cost_kept_cost_policy": 0.669
+  },
+  "NOLAN": {
+   "coverage": 0.852,
+   "mean_set_size": 2.544,
+   "acc_argmax": 0.466,
+   "acc_decoded": 0.492,
+   "adjacent_acc_decoded": 0.844,
+   "referral_rate_size": 0.464,
+   "acc_kept_size_policy": 0.555,
+   "acc_kept_cost_policy": 0.474,
+   "mean_cost_all": 0.72,
+   "mean_cost_kept_size_policy": 0.747,
+   "mean_cost_kept_cost_policy": 0.558
+  },
+  "SHANKLE": {
+   "coverage": 0.942,
+   "mean_set_size": 3.307,
+   "acc_argmax": 0.517,
+   "acc_decoded": 0.48,
+   "adjacent_acc_decoded": 0.97,
+   "referral_rate_size": 0.65,
+   "acc_kept_size_policy": 0.539,
+   "acc_kept_cost_policy": 0.543,
+   "mean_cost_all": 0.846,
+   "mean_cost_kept_size_policy": 0.954,
+   "mean_cost_kept_cost_policy": 0.595
+  },
+  "SHRIMPLIN": {
+   "coverage": 0.976,
+   "mean_set_size": 2.851,
+   "acc_argmax": 0.58,
+   "acc_decoded": 0.59,
+   "adjacent_acc_decoded": 0.926,
+   "referral_rate_size": 0.529,
+   "acc_kept_size_policy": 0.678,
+   "acc_kept_cost_policy": 0.606,
+   "mean_cost_all": 0.739,
+   "mean_cost_kept_size_policy": 0.922,
+   "mean_cost_kept_cost_policy": 0.505
+  }
+ }
+}

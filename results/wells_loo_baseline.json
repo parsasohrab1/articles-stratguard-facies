@@ -1,0 +1,113 @@
+{
+ "dataset": "SEG 2016 ML contest facies (Kansas Hugoton), 9 wells, leave-one-well-out",
+ "alpha": 0.1,
+ "max_set": 2,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "summary": {
+  "coverage": 0.9011499065421336,
+  "mean_set": 2.795692633624061,
+  "acc_argmax": 0.5135919875249808,
+  "acc_viterbi": 0.5253015784814693,
+  "adj_argmax": 0.9065150242680456,
+  "adj_viterbi": 0.910935790777334,
+  "abstain_frac": 0.5145856756324337,
+  "acc_viterbi_kept": 0.5777538912800985,
+  "worst_well_coverage": 0.7471723220226214
+ },
+ "per_well": {
+  "ALEXANDER D": {
+   "coverage": 0.932,
+   "mean_set": 2.392,
+   "acc_argmax": 0.599,
+   "acc_viterbi": 0.629,
+   "adj_argmax": 0.912,
+   "adj_viterbi": 0.916,
+   "abstain_frac": 0.377,
+   "acc_viterbi_kept": 0.688
+  },
+  "CHURCHMAN BIBLE": {
+   "coverage": 0.916,
+   "mean_set": 3.966,
+   "acc_argmax": 0.558,
+   "acc_viterbi": 0.572,
+   "adj_argmax": 0.87,
+   "adj_viterbi": 0.894,
+   "abstain_frac": 0.713,
+   "acc_viterbi_kept": 0.615
+  },
+  "CROSS H CATTLE": {
+   "coverage": 0.747,
+   "mean_set": 2.52,
+   "acc_argmax": 0.357,
+   "acc_viterbi": 0.38,
+   "adj_argmax": 0.898,
+   "adj_viterbi": 0.906,
+   "abstain_frac": 0.393,
+   "acc_viterbi_kept": 0.381
+  },
+  "KIMZEY A": {
+   "coverage": 0.889,
+   "mean_set": 2.801,
+   "acc_argmax": 0.5,
+   "acc_viterbi": 0.508,
+   "adj_argmax": 0.888,
+   "adj_viterbi": 0.901,
+   "abstain_frac": 0.576,
+   "acc_viterbi_kept": 0.59
+  },
+  "LUKE G U": {
+   "coverage": 0.953,
+   "mean_set": 2.623,
+   "acc_argmax": 0.595,
+   "acc_viterbi": 0.609,
+   "adj_argmax": 0.939,
+   "adj_viterbi": 0.945,
+   "abstain_frac": 0.495,
+   "acc_viterbi_kept": 0.662
+  },
+  "NEWBY": {
+   "coverage": 0.904,
+   "mean_set": 2.84,
+   "acc_argmax": 0.485,
+   "acc_viterbi": 0.482,
+   "adj_argmax": 0.886,
+   "adj_viterbi": 0.88,
+   "abstain_frac": 0.546,
+   "acc_viterbi_kept": 0.598
+  },
+  "NOLAN": {
+   "coverage": 0.891,
+   "mean_set": 2.694,
+   "acc_argmax": 0.472,
+   "acc_viterbi": 0.466,
+   "adj_argmax": 0.867,
+   "adj_viterbi": 0.85,
+   "abstain_frac": 0.524,
+   "acc_viterbi_kept": 0.548
+  },
+  "SHANKLE": {
+   "coverage": 0.921,
+   "mean_set": 2.564,
+   "acc_argmax": 0.507,
+   "acc_viterbi": 0.503,
+   "adj_argmax": 0.97,
+   "adj_viterbi": 0.968,
+   "abstain_frac": 0.516,
+   "acc_viterbi_kept": 0.537
+  },
+  "SHRIMPLIN": {
+   "coverage": 0.957,
+   "mean_set": 2.761,
+   "acc_argmax": 0.548,
+   "acc_viterbi": 0.579,
+   "adj_argmax": 0.929,
+   "adj_viterbi": 0.939,
+   "abstain_frac": 0.492,
+   "acc_viterbi_kept": 0.581
+  }
+ }
+}
