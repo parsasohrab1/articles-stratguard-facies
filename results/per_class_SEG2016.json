@@ -1,0 +1,52 @@
+{
+ "dataset": "SEG2016",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "pooled_per_class": {
+  "1": {
+   "support": 804,
+   "coverage": 0.539
+  },
+  "2": {
+   "support": 2820,
+   "coverage": 0.964
+  },
+  "3": {
+   "support": 2340,
+   "coverage": 0.98
+  },
+  "4": {
+   "support": 813,
+   "coverage": 0.863
+  },
+  "5": {
+   "support": 888,
+   "coverage": 0.819
+  },
+  "6": {
+   "support": 1746,
+   "coverage": 0.961
+  },
+  "7": {
+   "support": 423,
+   "coverage": 0.697
+  },
+  "8": {
+   "support": 2058,
+   "coverage": 0.972
+  },
+  "9": {
+   "support": 555,
+   "coverage": 0.705
+  }
+ },
+ "classes_below_0.85": [
+  "1",
+  "5",
+  "7",
+  "9"
+ ]
+}

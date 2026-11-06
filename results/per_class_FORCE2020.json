@@ -1,0 +1,80 @@
+{
+ "dataset": "FORCE2020",
+ "seeds": [
+  0
+ ],
+ "n_cal_wells": 2,
+ "alpha": 0.1,
+ "n_wells_evaluated": 81,
+ "coverage_mean": 0.8838898735333753,
+ "coverage_worst": 0.5829596412556054,
+ "n_wells_below_0.90": 39,
+ "n_wells_below_0.85": 19,
+ "pooled_per_class": {
+  "30000": {
+   "support": 15909,
+   "coverage": 0.863
+  },
+  "65000": {
+   "support": 69605,
+   "coverage": 0.992
+  },
+  "65030": {
+   "support": 14437,
+   "coverage": 0.797
+  },
+  "70000": {
+   "support": 5201,
+   "coverage": 0.561
+  },
+  "70032": {
+   "support": 1020,
+   "coverage": 0.29
+  },
+  "74000": {
+   "support": 161,
+   "coverage": 0.019
+  },
+  "80000": {
+   "support": 3175,
+   "coverage": 0.381
+  },
+  "86000": {
+   "support": 105,
+   "coverage": 0.057
+  },
+  "88000": {
+   "support": 819,
+   "coverage": 0.376
+  },
+  "90000": {
+   "support": 376,
+   "coverage": 0.418
+  },
+  "93000": {
+   "support": 11,
+   "coverage": 0.0
+  },
+  "99000": {
+   "support": 1514,
+   "coverage": 0.194
+  }
+ },
+ "classes_below_0.85": [
+  "65030",
+  "70000",
+  "70032",
+  "74000",
+  "80000",
+  "86000",
+  "88000",
+  "90000",
+  "93000",
+  "99000"
+ ],
+ "n_wells_file": 98,
+ "n_wells_after_filter": 81,
+ "step": 10,
+ "min_rows": 400,
+ "n_rows": 112333
+}
