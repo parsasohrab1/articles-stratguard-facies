@@ -1,7 +1,7 @@
 # Business Requirements Specification (BRS)
 
 **Product:** StratGuard (articles-stratguard-facies)
-*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. A patent attorney must review before publication of method details.*
+*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. Do not publish method details covered by filed claims.*
 
 ## 1. Business problem
 Machine-learning facies interpretation from well logs rarely says how uncertain each depth is, so geologists cannot tell which intervals to re-check.
