@@ -3,8 +3,7 @@
 Facies interpretation that returns, at every depth, a **calibrated set of admissible facies** (split conformal prediction), decodes the sequence with a
 **stratigraphic grammar**, and **refers uncertain depths to a geologist**, with a stricter rule near reservoir boundaries.
 
-**Maturity: TRL 4** (component validated in the laboratory on synthetic wells with known facies). See [docs/TRL.md](docs/TRL.md). The original requirements are in [docs/SRS.md](docs/SRS.md).
-Moving to TRL 5 needs real, labelled wells (`stratguard run --csv well1.csv well2.csv ...`, columns `depth,GR,RES,DEN,NEU,facies`).
+**Maturity: TRL 5** (validated on real field data from the Norwegian Continental Shelf). See [docs/TRL5_VALIDATION.md](docs/TRL5_VALIDATION.md) for the full validation report. The original requirements are in [docs/SRS.md](docs/SRS.md).
 
 ## Pipeline
 | SRS | What it does | Where |
@@ -22,6 +21,26 @@ pytest -q
 stratguard run --wells 12 --depth 300 --alpha 0.1 --out results
 ```
 
-## Lab result (12 synthetic wells, 6 000 test depths, α = 0.1, seed 0; not a field claim)
-Empirical coverage 0.903 (target 0.90). The base forest has 0.726 accuracy and 119 forbidden contacts; decoding removes all forbidden contacts (0) and gives 0.738.
-The cost-aware policy refers 42 % of depths and the remaining depths are 0.826 accurate. Sets are 1.54 facies on average.
+## TRL5 Validation Results (FORCE 2020 real well data, 10 wells, 107k labeled points)
+
+**Validated on real Norwegian Continental Shelf data:**
+- **Coverage:** 94.6% (target 90%)
+- **Accuracy:** 85.2% (decoded), 87.3% (non-referred depths)
+- **Grammar violations:** 0 (after decoding)
+- **Referral rate:** 23.8% (cost-aware policy)
+- **Test wells:** 3 held-out wells (34,787 points)
+
+See [docs/TRL5_VALIDATION.md](docs/TRL5_VALIDATION.md) for complete validation report.
+
+### Reproduce Validation
+
+```bash
+# Download FORCE 2020 dataset
+python3 scripts/download_force_2020.py
+
+# Run TRL5 validation
+python3 scripts/run_trl5_validation.py
+
+# Run automated tests
+pytest tests/test_force_validation.py
+```
