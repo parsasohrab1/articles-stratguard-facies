@@ -1,0 +1,616 @@
+{
+ "hypothesis": "A nominal 0.90 conformal coverage, estimated on other wells, does not protect the worst well or the thin lithologies that matter for completion.",
+ "seg_loo_summary": {
+  "coverage": 0.8965356797025783,
+  "mean_set_size": 2.7815595885001163,
+  "acc_argmax": 0.5237671725321967,
+  "acc_decoded": 0.517479425181161,
+  "adjacent_acc_decoded": 0.9089023083577787,
+  "referral_rate_size": 0.5045578616034162,
+  "acc_kept_size_policy": 0.5892656295523026,
+  "acc_kept_cost_policy": 0.5492746448719749,
+  "mean_cost_all": 0.7622922188210817,
+  "mean_cost_kept_size_policy": 0.8483466027154689,
+  "mean_cost_kept_cost_policy": 0.5808439274086575,
+  "worst_well_coverage": 0.7465069860279442
+ },
+ "seg_context": {
+  "baseline": {
+   "coverage": 0.8965356797025783,
+   "mean_set_size": 2.7815595885001163,
+   "acc_argmax": 0.5237671725321967,
+   "acc_decoded": 0.517479425181161,
+   "adjacent_acc_decoded": 0.9089023083577787,
+   "referral_rate_size": 0.5045578616034162,
+   "acc_kept_size_policy": 0.5892656295523026,
+   "acc_kept_cost_policy": 0.5492746448719749,
+   "mean_cost_all": 0.7622922188210817,
+   "mean_cost_kept_size_policy": 0.8483466027154689,
+   "mean_cost_kept_cost_policy": 0.5808439274086575,
+   "worst_well_coverage": 0.7465069860279442
+  },
+  "context": {
+   "coverage": 0.9026285326850271,
+   "mean_set_size": 2.710301005400936,
+   "acc_argmax": 0.5558556274469516,
+   "acc_decoded": 0.5302448917764231,
+   "adjacent_acc_decoded": 0.9106052883905221,
+   "referral_rate_size": 0.4382542387366979,
+   "acc_kept_size_policy": 0.6007288864614866,
+   "acc_kept_cost_policy": 0.5541016717606573,
+   "mean_cost_all": 0.7652075546978189,
+   "mean_cost_kept_size_policy": 0.8166962197536618,
+   "mean_cost_kept_cost_policy": 0.5568879800059027,
+   "worst_well_coverage": 0.8200803212851406
+  }
+ },
+ "seg_wells": {
+  "n_wells": 10,
+  "mean": 0.9048232880439337,
+  "median": 0.915687751004016,
+  "p10": 0.8673208039366811,
+  "p90": 0.9551395082531909,
+  "worst": 0.7425149700598803,
+  "best": 0.9613733905579398,
+  "n_below_0.90": 3,
+  "n_below_0.85": 1,
+  "worst_well": "CROSS H CATTLE",
+  "best_well": "ALEXANDER D",
+  "sorted_wells": [
+   {
+    "well": "CROSS H CATTLE",
+    "coverage": 0.7425149700598803
+   },
+   {
+    "well": "CHURCHMAN BIBLE",
+    "coverage": 0.8811881188118812
+   },
+   {
+    "well": "NEWBY",
+    "coverage": 0.8999280057595392
+   },
+   {
+    "well": "KIMZEY A",
+    "coverage": 0.9043280182232346
+   },
+   {
+    "well": "Recruit F9",
+    "coverage": 0.9125
+   },
+   {
+    "well": "NOLAN",
+    "coverage": 0.918875502008032
+   },
+   {
+    "well": "SHANKLE",
+    "coverage": 0.919079435783222
+   },
+   {
+    "well": "SHRIMPLIN",
+    "coverage": 0.9539985845718332
+   },
+   {
+    "well": "LUKE G U",
+    "coverage": 0.9544468546637744
+   },
+   {
+    "well": "ALEXANDER D",
+    "coverage": 0.9613733905579398
+   }
+  ]
+ },
+ "force_wells": {
+  "n_wells": 81,
+  "mean": 0.8838898735333753,
+  "median": 0.9010574018126888,
+  "p10": 0.7946859903381642,
+  "p90": 0.9537037037037036,
+  "worst": 0.5829596412556054,
+  "best": 0.988212180746562,
+  "n_below_0.90": 39,
+  "n_below_0.85": 19,
+  "worst_well": "16/8-1",
+  "best_well": "35/3-7 S",
+  "sorted_wells": [
+   {
+    "well": "16/8-1",
+    "coverage": 0.5829596412556054
+   },
+   {
+    "well": "16/11-1 ST3",
+    "coverage": 0.6057563587684069
+   },
+   {
+    "well": "17/11-1",
+    "coverage": 0.691044776119403
+   },
+   {
+    "well": "31/3-4",
+    "coverage": 0.7453531598513011
+   },
+   {
+    "well": "16/4-1",
+    "coverage": 0.7530163236337828
+   },
+   {
+    "well": "16/7-4",
+    "coverage": 0.7662337662337663
+   },
+   {
+    "well": "16/10-3",
+    "coverage": 0.7807017543859649
+   },
+   {
+    "well": "25/7-2",
+    "coverage": 0.7931323283082077
+   },
+   {
+    "well": "31/2-1",
+    "coverage": 0.7946859903381642
+   },
+   {
+    "well": "34/7-21",
+    "coverage": 0.7980691874497184
+   },
+   {
+    "well": "25/9-1",
+    "coverage": 0.8
+   },
+   {
+    "well": "16/2-16",
+    "coverage": 0.8075772681954138
+   },
+   {
+    "well": "34/2-4",
+    "coverage": 0.8103374626228108
+   },
+   {
+    "well": "25/8-5 S",
+    "coverage": 0.8191780821917808
+   },
+   {
+    "well": "31/6-5",
+    "coverage": 0.8207207207207208
+   },
+   {
+    "well": "34/8-3",
+    "coverage": 0.8239700374531835
+   },
+   {
+    "well": "35/9-5",
+    "coverage": 0.8262626262626263
+   },
+   {
+    "well": "16/2-11 A",
+    "coverage": 0.8319327731092437
+   },
+   {
+    "well": "34/10-35",
+    "coverage": 0.8336566440349176
+   },
+   {
+    "well": "16/2-6",
+    "coverage": 0.8522975929978118
+   },
+   {
+    "well": "35/9-2",
+    "coverage": 0.8571428571428571
+   },
+   {
+    "well": "25/6-3",
+    "coverage": 0.8590492076730609
+   },
+   {
+    "well": "31/4-10",
+    "coverage": 0.8594470046082949
+   },
+   {
+    "well": "25/8-7",
+    "coverage": 0.8622222222222222
+   },
+   {
+    "well": "31/4-5",
+    "coverage": 0.8630239520958084
+   },
+   {
+    "well": "35/12-1",
+    "coverage": 0.8651942117288652
+   },
+   {
+    "well": "15/9-15",
+    "coverage": 0.8707674943566591
+   },
+   {
+    "well": "25/6-1",
+    "coverage": 0.8760064412238325
+   },
+   {
+    "well": "31/6-8",
+    "coverage": 0.8773584905660378
+   },
+   {
+    "well": "34/10-19",
+    "coverage": 0.8814229249011858
+   },
+   {
+    "well": "16/10-1",
+    "coverage": 0.8863122171945701
+   },
+   {
+    "well": "35/11-12",
+    "coverage": 0.8870292887029289
+   },
+   {
+    "well": "31/3-3",
+    "coverage": 0.8925193465176269
+   },
+   {
+    "well": "35/11-6",
+    "coverage": 0.8938428874734607
+   },
+   {
+    "well": "35/11-7",
+    "coverage": 0.8946963873943121
+   },
+   {
+    "well": "34/7-20",
+    "coverage": 0.8958966565349544
+   },
+   {
+    "well": "31/3-2",
+    "coverage": 0.8976744186046511
+   },
+   {
+    "well": "25/5-1",
+    "coverage": 0.8977272727272727
+   },
+   {
+    "well": "35/11-11",
+    "coverage": 0.8980544747081712
+   },
+   {
+    "well": "25/2-7",
+    "coverage": 0.9005568814638027
+   },
+   {
+    "well": "31/3-1",
+    "coverage": 0.9010574018126888
+   },
+   {
+    "well": "34/11-2 S",
+    "coverage": 0.9021879021879022
+   },
+   {
+    "well": "31/2-9",
+    "coverage": 0.9091954022988504
+   },
+   {
+    "well": "31/5-4 S",
+    "coverage": 0.9107773851590106
+   },
+   {
+    "well": "25/11-19 S",
+    "coverage": 0.9154727793696276
+   },
+   {
+    "well": "25/4-5",
+    "coverage": 0.9161234245980008
+   },
+   {
+    "well": "7/1-1",
+    "coverage": 0.9163076923076924
+   },
+   {
+    "well": "25/2-13 T4",
+    "coverage": 0.918841955386806
+   },
+   {
+    "well": "31/2-19 S",
+    "coverage": 0.919198055893074
+   },
+   {
+    "well": "15/9-13",
+    "coverage": 0.9195402298850576
+   },
+   {
+    "well": "25/11-5",
+    "coverage": 0.9209486166007904
+   },
+   {
+    "well": "30/3-3",
+    "coverage": 0.923476617855456
+   },
+   {
+    "well": "34/8-7 R",
+    "coverage": 0.923836389280677
+   },
+   {
+    "well": "30/3-5 S",
+    "coverage": 0.9248291571753986
+   },
+   {
+    "well": "35/4-1",
+    "coverage": 0.928948631781085
+   },
+   {
+    "well": "35/11-10",
+    "coverage": 0.92914653784219
+   },
+   {
+    "well": "33/9-1",
+    "coverage": 0.929398148148148
+   },
+   {
+    "well": "25/5-4",
+    "coverage": 0.93
+   },
+   {
+    "well": "26/4-1",
+    "coverage": 0.9300306435137896
+   },
+   {
+    "well": "25/2-14",
+    "coverage": 0.9311868686868688
+   },
+   {
+    "well": "31/2-7",
+    "coverage": 0.9350811485642946
+   },
+   {
+    "well": "31/2-8",
+    "coverage": 0.9358906988964792
+   },
+   {
+    "well": "33/9-17",
+    "coverage": 0.9418735891647856
+   },
+   {
+    "well": "15/9-17",
+    "coverage": 0.9423631123919308
+   },
+   {
+    "well": "34/8-1",
+    "coverage": 0.9429530201342282
+   },
+   {
+    "well": "30/6-5",
+    "coverage": 0.944547134935305
+   },
+   {
+    "well": "35/11-1",
+    "coverage": 0.9448364336112892
+   },
+   {
+    "well": "16/7-5",
+    "coverage": 0.9448364336112892
+   },
+   {
+    "well": "35/9-6 S",
+    "coverage": 0.9458015267175572
+   },
+   {
+    "well": "33/5-2",
+    "coverage": 0.951219512195122
+   },
+   {
+    "well": "29/6-1",
+    "coverage": 0.9530036779730282
+   },
+   {
+    "well": "34/5-1 A",
+    "coverage": 0.9534246575342464
+   },
+   {
+    "well": "35/9-10 S",
+    "coverage": 0.9537037037037036
+   },
+   {
+    "well": "34/12-1",
+    "coverage": 0.9540106951871656
+   },
+   {
+    "well": "34/11-1",
+    "coverage": 0.9574468085106383
+   },
+   {
+    "well": "25/3-1",
+    "coverage": 0.9589428975932044
+   },
+   {
+    "well": "34/10-21",
+    "coverage": 0.9591111111111112
+   },
+   {
+    "well": "35/8-6 S",
+    "coverage": 0.9707927677329624
+   },
+   {
+    "well": "34/10-33",
+    "coverage": 0.9818181818181818
+   },
+   {
+    "well": "33/6-3 S",
+    "coverage": 0.9818754925137904
+   },
+   {
+    "well": "35/3-7 S",
+    "coverage": 0.988212180746562
+   }
+  ]
+ },
+ "seg_classes": [
+  {
+   "code": "1",
+   "name": "SS",
+   "support": 804,
+   "coverage": 0.539
+  },
+  {
+   "code": "7",
+   "name": "D",
+   "support": 423,
+   "coverage": 0.697
+  },
+  {
+   "code": "9",
+   "name": "BS",
+   "support": 555,
+   "coverage": 0.705
+  },
+  {
+   "code": "5",
+   "name": "MS",
+   "support": 888,
+   "coverage": 0.819
+  },
+  {
+   "code": "4",
+   "name": "SiSh",
+   "support": 813,
+   "coverage": 0.863
+  },
+  {
+   "code": "6",
+   "name": "WS",
+   "support": 1746,
+   "coverage": 0.961
+  },
+  {
+   "code": "2",
+   "name": "CSiS",
+   "support": 2820,
+   "coverage": 0.964
+  },
+  {
+   "code": "8",
+   "name": "PS",
+   "support": 2058,
+   "coverage": 0.972
+  },
+  {
+   "code": "3",
+   "name": "FSiS",
+   "support": 2340,
+   "coverage": 0.98
+  }
+ ],
+ "force_classes": [
+  {
+   "code": "93000",
+   "name": "Basement",
+   "support": 11,
+   "coverage": 0.0
+  },
+  {
+   "code": "74000",
+   "name": "Dolomite",
+   "support": 161,
+   "coverage": 0.019
+  },
+  {
+   "code": "86000",
+   "name": "Anhydrite",
+   "support": 105,
+   "coverage": 0.057
+  },
+  {
+   "code": "99000",
+   "name": "Tuff",
+   "support": 1514,
+   "coverage": 0.194
+  },
+  {
+   "code": "70032",
+   "name": "Chalk",
+   "support": 1020,
+   "coverage": 0.29
+  },
+  {
+   "code": "88000",
+   "name": "Halite",
+   "support": 819,
+   "coverage": 0.376
+  },
+  {
+   "code": "80000",
+   "name": "Marl",
+   "support": 3175,
+   "coverage": 0.381
+  },
+  {
+   "code": "90000",
+   "name": "Coal",
+   "support": 376,
+   "coverage": 0.418
+  },
+  {
+   "code": "70000",
+   "name": "Limestone",
+   "support": 5201,
+   "coverage": 0.561
+  },
+  {
+   "code": "65030",
+   "name": "Sandstone/Shale",
+   "support": 14437,
+   "coverage": 0.797
+  },
+  {
+   "code": "30000",
+   "name": "Sandstone",
+   "support": 15909,
+   "coverage": 0.863
+  },
+  {
+   "code": "65000",
+   "name": "Shale",
+   "support": 69605,
+   "coverage": 0.992
+  }
+ ],
+ "force_calibration_wells": [
+  {
+   "n_cal_wells": 2,
+   "n_wells": 81,
+   "coverage_mean": 0.865339159307965,
+   "coverage_median": 0.8873563218390804,
+   "coverage_worst": 0.3079880392994447,
+   "n_wells_below_0.90": 47,
+   "n_wells_below_0.85": 28,
+   "set_size_mean": 1.9456061484482712,
+   "set_size_median": 1.8911174785100286,
+   "n_wells_set_size_gt_6": 0,
+   "q_median": 0.9013186210631716,
+   "n_cal_depths_mean": 2753.1481481481483
+  },
+  {
+   "n_cal_wells": 5,
+   "n_wells": 81,
+   "coverage_mean": 0.8621391484547457,
+   "coverage_median": 0.8770114942528736,
+   "coverage_worst": 0.2558735583084152,
+   "n_wells_below_0.90": 47,
+   "n_wells_below_0.85": 28,
+   "set_size_mean": 1.9394190579656445,
+   "set_size_median": 1.914337788578372,
+   "n_wells_set_size_gt_6": 0,
+   "q_median": 0.89168288192168,
+   "n_cal_depths_mean": 7454.975308641975
+  },
+  {
+   "n_cal_wells": 10,
+   "n_wells": 81,
+   "coverage_mean": 0.9645843535246856,
+   "coverage_median": 0.9925650557620818,
+   "coverage_worst": 0.6378109452736318,
+   "n_wells_below_0.90": 12,
+   "n_wells_below_0.85": 6,
+   "set_size_mean": 5.110721703786651,
+   "set_size_median": 5.512367491166078,
+   "n_wells_set_size_gt_6": 22,
+   "q_median": 0.9943174031352242,
+   "n_cal_depths_mean": 15023.728395061727
+  }
+ ],
+ "cost_note": "In loo.json the cost-aware referral uses reservoir classes SS and CSiS with a boundary factor of 3. The threshold is matched to the size-policy referral rate on the test well, so it is not a deployable cutoff."
+}
