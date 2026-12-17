@@ -10,3 +10,5 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - run: stratguard run --wells 10 --out results
+      - name: Run FORCE 2020 real-data class-conditional audit
+        run: python scripts/run_trl5_validation.py --max-wells 10 --class-conditional --output-dir results/force-class-conditional
