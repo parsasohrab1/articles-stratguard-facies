@@ -68,3 +68,28 @@ def test_boundary_mask():
 def test_cli(tmp_path):
     cli.main(["run", "--wells", "8", "--depth", "120", "--out", str(tmp_path)])
     assert (tmp_path / "summary.json").exists() and (tmp_path / "predictions.csv").exists()
+
+
+def test_class_conditional_calibration_reports_rare_class_fallback():
+    rng = np.random.default_rng(2026)
+    y = np.array([0] * 100 + [1] * 100 + [2] * 5)
+    P = rng.dirichlet(np.ones(3), len(y))
+    cp = conformal.SplitConformal(
+        alpha=0.1, class_conditional=True, min_class_count=20
+    ).fit(P, y)
+
+    assert cp.class_counts == {0: 100, 1: 100, 2: 5}
+    assert cp.fallback_classes == [2]
+    assert cp.class_qhat[2] == cp.qhat
+    assert cp.sets(P[:10]).shape == (10, 3)
+
+
+def test_pipeline_reports_well_and_class_metrics(wells):
+    summary, predictions = pipeline.run(wells, alpha=0.1, class_conditional=True)
+    expected_test_wells = len(wells) - max(2, (3 * len(wells)) // 4)
+
+    assert summary["n_test_wells"] == expected_test_wells
+    assert "well_id" in predictions.columns and "covered" in predictions.columns
+    assert len(summary["per_well"]) == expected_test_wells
+    assert len(summary["classwise"]) == 5
+    assert all(0.0 <= item["coverage"] <= 1.0 for item in summary["per_well"])
