@@ -220,16 +220,22 @@ def run_trl5_validation(data_dir='data/raw/force2020_subset',
     
     # Overall assessment
     n_pass = sum(c['status'] == 'PASS' for c in criteria)
+    n_warn = sum(c['status'] == 'WARN' for c in criteria)
     n_fail = sum(c['status'] == 'FAIL' for c in criteria)
-    
+
     print("="*70)
-    if n_fail == 0:
+    if n_fail == 0 and n_warn == 0:
         print("OVERALL: COMPONENT-LEVEL TRL5 EVIDENCE (not whole-product certification)")
-        print(f"All critical criteria met ({n_pass}/{len(criteria)} passed)")
+        print(f"All validation checks passed ({n_pass}/{len(criteria)} passed)")
         trl_status = "TRL5_COMPONENT"
+    elif n_fail == 0:
+        print("OVERALL: TRL5 NOT DEMONSTRATED — REAL-DATA EVIDENCE IS INCOMPLETE")
+        print(f"Passed={n_pass}; warnings={n_warn}; failed={n_fail}")
+        print("Retain TRL4 pending resolution of class-wise coverage gaps and sparse-class support.")
+        trl_status = "TRL4_REAL_DATA_VALIDATION_INCOMPLETE"
     else:
         print("OVERALL: TRL5 NOT ACHIEVED")
-        print(f"Failed {n_fail}/{len(criteria)} criteria")
+        print(f"Passed={n_pass}; warnings={n_warn}; failed={n_fail}")
         trl_status = "TRL4"
     print("="*70)
     
@@ -307,4 +313,5 @@ if __name__ == '__main__':
     
     summary, predictions, criteria = result
     n_fail = sum(c['status'] == 'FAIL' for c in criteria)
+    n_warn = sum(c['status'] == 'WARN' for c in criteria)
     sys.exit(0 if n_fail == 0 else 1)
