@@ -196,3 +196,21 @@ def test_force_full_validation():
         "TRL5: Referral did not improve accuracy"
     assert len(wells) >= 6, "TRL5: Insufficient wells for validation"
     assert summary['n_depths'] >= 10000, "TRL5: Insufficient test points"
+
+
+def test_force_class_conditional_calibration_audit(force_wells):
+    """Run optional class-conditional calibration on real FORCE well data."""
+    summary, predictions = pipeline.run(
+        force_wells, alpha=0.1, seed=42,
+        class_conditional=True, min_class_count=20
+    )
+
+    assert summary["calibration"]["method"] == "class_conditional"
+    assert summary["n_test_wells"] >= 2
+    assert "well_id" in predictions.columns
+    assert len(summary["classwise"]) == 5
+    assert all(
+        item["coverage"] is None or 0.0 <= item["coverage"] <= 1.0
+        for item in summary["classwise"]
+    )
+    assert summary["grammar_violations_decoded"] == 0
