@@ -31,6 +31,8 @@ def run_trl5_validation(data_dir='data/raw/force2020_subset',
         alpha: Miscoverage level for conformal prediction (target coverage = 1-alpha)
         max_wells: Max wells to use (None = all available)
         seed: Random seed for reproducibility
+        class_conditional: Use optional class-conditional conformal calibration
+        min_class_count: Minimum calibration samples per class before pooled fallback
     """
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
@@ -74,7 +76,11 @@ def run_trl5_validation(data_dir='data/raw/force2020_subset',
     print()
     
     try:
-        summary, predictions = pipeline.run(wells, alpha=alpha, seed=seed)
+        summary, predictions = pipeline.run(
+            wells, alpha=alpha, seed=seed,
+            class_conditional=class_conditional,
+            min_class_count=min_class_count
+        )
     except Exception as e:
         print(f"\n✗ ERROR: Pipeline failed: {e}")
         import traceback
@@ -109,36 +115,19 @@ def run_trl5_validation(data_dir='data/raw/force2020_subset',
     print(f"  Cost-aware policy: {summary['accuracy_non_referred_cost_aware']:.3f}")
     
     print(f"\nConformal sets:")
+    print(f"  Calibration method: {summary['calibration']['method']}")
     print(f"  Mean set size: {summary['mean_set_size']:.2f} classes")
     print(f"  Decoded predictions outside set: {summary['decoded_outside_set']}")
-    
+    print(f"  Minimum held-out well coverage: {summary['coverage_min_well']:.3f}")
+
     print(f"\nTotal test depths: {summary['n_depths']}")
-    
-    # Per-well analysis
+
+    # Per-well and per-class diagnostics are returned by the pipeline.
     print("\n## Per-Well Results\n")
-    well_names = predictions['depth'].index.tolist() if hasattr(predictions.index, 'names') else None
-    
-    # Group by well if we can identify them
-    if 'well_id' in predictions.columns:
-        per_well = predictions.groupby('well_id').agg({
-            'true': 'count',
-            'decoded': lambda x: (x == predictions.loc[x.index, 'true']).mean(),
-            'set_size': 'mean',
-            'referral_cost_aware': 'mean'
-        }).rename(columns={
-            'true': 'n_points',
-            'decoded': 'accuracy',
-            'set_size': 'mean_set_size',
-            'referral_cost_aware': 'referral_rate'
-        })
-        print(per_well.to_string())
-    else:
-        # Estimate by chunking (rough approximation)
-        n_test_wells = len(wells) - len(wells) * 3 // 4
-        if n_test_wells > 0:
-            chunk_size = len(predictions) // n_test_wells
-            print(f"(Test wells: ~{n_test_wells}, approx {chunk_size} points each)")
-    
+    print(pd.DataFrame(summary["per_well"]).to_string(index=False))
+    print("\n## Class-Wise Results\n")
+    print(pd.DataFrame(summary["classwise"]).to_string(index=False))
+
     # Assess TRL5 criteria
     print("\n" + "="*70)
     print("TRL5 CRITERIA ASSESSMENT")
@@ -193,6 +182,34 @@ def run_trl5_validation(data_dir='data/raw/force2020_subset',
         'evidence': f"{summary['accuracy_non_referred_cost_aware']:.3f} (non-referred) vs {summary['decoded_accuracy']:.3f} (all)"
     })
     
+    # Class-wise coverage is diagnostic; do not imply a guarantee from this table.
+    eligible_class_gaps = [
+        item for item in summary["classwise"]
+        if item["support"] >= min_class_count
+        and item["coverage"] is not None
+        and item["coverage"] < summary["target_coverage"] - 0.05
+    ]
+    criteria.append({
+        "criterion": "Class-wise coverage diagnostic (not a formal guarantee)",
+        "status": "WARN" if eligible_class_gaps else "PASS",
+        "evidence": (
+            "Below tolerance: " + ", ".join(
+                f"{item['class']}={item['coverage']:.1%} (n={item['support']})"
+                for item in eligible_class_gaps
+            )
+            if eligible_class_gaps else "No supported class fell more than 5 percentage points below target"
+        )
+    })
+    if summary["calibration"]["fallback_classes"]:
+        criteria.append({
+            "criterion": "Sparse-class calibration fallback",
+            "status": "WARN",
+            "evidence": (
+                f"Pooled threshold used for classes {summary['calibration']['fallback_classes']} "
+                f"because calibration support was below {min_class_count}"
+            )
+        })
+
     for i, c in enumerate(criteria, 1):
         status_symbol = {'PASS': '✓', 'FAIL': '✗', 'WARN': '⚠'}[c['status']]
         print(f"{i}. {c['criterion']}")
@@ -205,9 +222,9 @@ def run_trl5_validation(data_dir='data/raw/force2020_subset',
     
     print("="*70)
     if n_fail == 0:
-        print("OVERALL: TRL5 ACHIEVED")
+        print("OVERALL: COMPONENT-LEVEL TRL5 EVIDENCE (not whole-product certification)")
         print(f"All critical criteria met ({n_pass}/{len(criteria)} passed)")
-        trl_status = "TRL5"
+        trl_status = "TRL5_COMPONENT"
     else:
         print("OVERALL: TRL5 NOT ACHIEVED")
         print(f"Failed {n_fail}/{len(criteria)} criteria")
@@ -266,6 +283,10 @@ if __name__ == '__main__':
                        help='Maximum number of wells to use')
     parser.add_argument('--seed', type=int, default=42,
                        help='Random seed for reproducibility')
+    parser.add_argument('--class-conditional', action='store_true',
+                       help='Use class-conditional conformal calibration')
+    parser.add_argument('--min-class-count', type=int, default=20,
+                       help='Minimum calibration samples per class before pooled fallback')
     
     args = parser.parse_args()
     
@@ -274,7 +295,9 @@ if __name__ == '__main__':
         output_dir=args.output_dir,
         alpha=args.alpha,
         max_wells=args.max_wells,
-        seed=args.seed
+        seed=args.seed,
+        class_conditional=args.class_conditional,
+        min_class_count=args.min_class_count
     )
     
     if result is None:
