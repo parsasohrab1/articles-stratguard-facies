@@ -22,7 +22,9 @@ def run_trl5_validation(data_dir='data/raw/force2020_subset',
                        output_dir='results/trl5_validation',
                        alpha=0.1,
                        max_wells=None,
-                       seed=42):
+                       seed=42,
+                       class_conditional=False,
+                       min_class_count=20):
     """Run full TRL5 validation on FORCE 2020 data.
     
     Args:
